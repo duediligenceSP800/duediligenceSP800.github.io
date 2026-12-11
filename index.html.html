@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Security Program Maturity Checklist</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#14202b;--mute:#5b6a77;--line:#d5dbe1;--accent:#0b5c6b;--accent-ink:#fff;
+--s0:#b3261e;--s1:#b26a00;--s2:#2457a6;--s3:#1b7a43;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161c;--surface:#172029;--ink:#e6edf3;--mute:#9aa9b6;--line:#2a3743;--accent:#4fb3c4;--accent-ink:#0f161c;
+--s0:#ff8a80;--s1:#ffb74d;--s2:#82b1ff;--s3:#69d391;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161c;--surface:#172029;--ink:#e6edf3;--mute:#9aa9b6;--line:#2a3743;--accent:#4fb3c4;--accent-ink:#0f161c;
+--s0:#ff8a80;--s1:#ffb74d;--s2:#82b1ff;--s3:#69d391;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header,main{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2rem}
+h1{font:700 1.9rem/1.2 Georgia,"Times New Roman",serif;margin:0 0 .4rem}
+.lede{color:var(--mute);max-width:46rem;margin:0 0 1.2rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.7rem 0}
+.bar .in{max-width:62rem;margin:0 auto;padding:0 1.25rem;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+.score{font:700 1.4rem Georgia,serif}
+.meter{flex:1;min-width:10rem;height:.6rem;background:var(--line);border-radius:1rem;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.btns{display:flex;gap:.4rem;flex-wrap:wrap}
+button,select{font:inherit}
+button{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details.tier{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;margin:1rem 0}
+details.tier>summary{cursor:pointer;padding:1rem 1.2rem;list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
+details.tier>summary::-webkit-details-marker{display:none}
+details.tier>summary::before{content:"▸";color:var(--accent);transition:transform .15s}
+details.tier[open]>summary::before{transform:rotate(90deg)}
+.tier h2{font:700 1.25rem Georgia,serif;margin:0}
+.tier .sub{color:var(--mute);font-size:.9rem;flex-basis:100%;margin-left:1.4rem}
+.tpct{margin-left:auto;font-weight:700;color:var(--accent)}
+h3{margin:0;padding:.6rem 1.2rem;background:var(--bg);border-top:1px solid var(--line);font-size:.95rem;color:var(--mute)}
+.ctl{padding:.9rem 1.2rem;border-top:1px solid var(--line);display:grid;gap:.5rem}
+.ctl .t{font-weight:600}
+.ctl .m{color:var(--mute);font-size:.82rem}
+.qw{display:inline-block;margin-left:.4rem;padding:0 .4rem;border:1px solid var(--accent);color:var(--accent);border-radius:.3rem;font-size:.75rem;font-weight:600}
+.st{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.st label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:2rem;padding:.2rem .75rem;cursor:pointer;font-size:.88rem}
+.st input{accent-color:var(--accent)}
+.st label:has(input:checked){font-weight:700;border-width:2px}
+.st label[data-v="0"]:has(input:checked){border-color:var(--s0);color:var(--s0)}
+.st label[data-v="1"]:has(input:checked){border-color:var(--s1);color:var(--s1)}
+.st label[data-v="2"]:has(input:checked){border-color:var(--s2);color:var(--s2)}
+.st label[data-v="3"]:has(input:checked){border-color:var(--s3);color:var(--s3)}
+textarea{width:100%;min-height:2.6rem;resize:vertical;font:inherit;padding:.4rem .6rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.4rem}
+.need{border:2px solid var(--s0)!important}
+.warn{color:var(--s0);font-weight:700}
+.key{font-size:.85rem;color:var(--mute);margin:.2rem 0 1rem}
+footer{max-width:62rem;margin:2rem auto;padding:0 1.25rem;color:var(--mute);font-size:.85rem}
+@media print{.bar,.btns{display:none}details.tier{break-inside:avoid}details.tier:not([open])>*:not(summary){display:block}}
+</style>
+</head>
+<body>
+<header>
+<h1>Enterprise security program maturity checklist</h1>
+<p class="lede">Assess each control as Non-existent, In-progress, Existent, or Implemented, and record the evidence behind your answer. Tiers run from foundational (Beginner) to optimized (Advanced). Controls marked <b>Quick win</b> deliver the fastest risk reduction per dollar and are the best candidates for early executive reporting.</p>
+<p class="key"><b>Non-existent</b> = no control or owner. <b>In-progress</b> = funded and underway. <b>Existent</b> = in place but partial, undocumented, or unverified. <b>Implemented</b> = deployed, owned, measured, and tested. Mappings: NIST CSF 2.0, CIS Controls v8, NIST 800-53, ISO 27001:2022.</p>
+</header>
+<div class="bar"><div class="in">
+<span class="score" id="score">0%</span>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<span id="counts" class="key" style="margin:0"></span>
+<div class="btns">
+<button id="expand">Expand all</button>
+<button id="rep" class="pri">Export results report (.html)</button>
+<button id="csv">Export CSV</button>
+<button id="json">Export JSON</button>
+<button id="imp">Import JSON</button>
+<button id="theme">Toggle theme</button>
+<button id="reset">Reset</button>
+</div>
+<input type="file" id="file" accept="application/json" hidden>
+</div></div>
+<main id="root"></main>
+<footer>Progress is saved only in this browser (localStorage). A justification is required for every answered control, including Non-existent. The results report (.html) includes every control, status, and justification, plus domain scores and a CapEx/OpEx calculator. Scoring: Implemented 100%, Existent 60%, In-progress 30%, Non-existent 0%. This checklist is a baseline, not a certification or legal advice.</footer>
+
+<script>
+const OPTS=[["0","Non-existent",0],["1","In-progress",.3],["2","Existent",.6],["3","Implemented",1]];
+// [id, domain, control, mapping, quickWin]
+const TIERS=[
+{k:"beginner",n:"Beginner: establish the foundation",s:"Visibility, ownership, and the controls that stop the most common attacks.",c:[
+["B01","Governance","Executive-sponsored security policy approved and reviewed annually","CSF GV.PO, ISO A.5.1",1],
+["B02","Governance","Named security leader (CISO or equivalent) with defined RACI","CSF GV.RR, ISO A.5.2",0],
+["B03","Asset management","Authoritative inventory of hardware, software, SaaS, and cloud accounts","CIS 1-2, CSF ID.AM",1],
+["B04","Identity and access","MFA enforced for all users, with phishing-resistant MFA for admins","CIS 6, 800-53 IA-2",1],
+["B05","Identity and access","Joiner-mover-leaver process with quarterly access reviews","CIS 5-6, ISO A.5.18",0],
+["B06","Data protection","Data classification scheme and encryption at rest and in transit","CIS 3, 800-53 SC-8/28",0],
+["B07","Vulnerability management","Authenticated scanning with remediation SLAs by severity","CIS 7, CSF ID.RA",1],
+["B08","Endpoint and email","EDR on all endpoints, email filtering, and secure baseline images","CIS 4/9/10",1],
+["B09","Resilience","Immutable, offline-copy backups with a tested restore","CIS 11, CSF PR.DS-11",1],
+["B10","Logging","Central log collection for identity, endpoint, network, and cloud control plane","CIS 8, CSF DE.CM",0],
+["B11","Awareness","Security training and phishing simulation with tracked completion","CIS 14, ISO A.6.3",0],
+["B12","Incident response","Documented IR plan with contact tree and on-call rotation","CIS 17, CSF RS.MA",0]]},
+{k:"intermediate",n:"Intermediate: standardize and measure",s:"Repeatable processes, cloud guardrails, and risk-based decisions.",c:[
+["I01","Risk management","Enterprise risk register with quantified impact and risk acceptance sign-off","CSF GV.RM, ISO 6.1",0],
+["I02","Cloud security","Cloud posture management (CSPM) with guardrails: SCPs, policy-as-code, no public storage","CIS 3/4, CSF PR.PS",1],
+["I03","Identity and access","Privileged access management with just-in-time elevation and session recording","CIS 5, 800-53 AC-6",1],
+["I04","Secure SDLC","SAST, SCA, secrets scanning, and IaC scanning gated in CI/CD","NIST SSDF, CIS 16",1],
+["I05","Supply chain","Third-party risk tiering, security questionnaires, and SBOM intake for critical vendors","CSF GV.SC, CIS 15",0],
+["I06","Network","Segmentation of production, corporate, and OT/IoT with egress filtering","CIS 12-13, 800-53 SC-7",0],
+["I07","Detection","24x7 SOC or MDR with tuned detections mapped to MITRE ATT&amp;CK","CIS 8/13, CSF DE.AE",0],
+["I08","Incident response","Tabletop exercises twice a year including executives and legal","CIS 17, CSF RS",0],
+["I09","Compliance","Control framework mapping with an evidence repository and internal audit","ISO 27001, SOC 2",0],
+["I10","Data protection","Data loss prevention and key management (KMS/HSM) with rotation","800-53 SC-12, CIS 3",0],
+["I11","Configuration","Configuration baselines (CIS Benchmarks) with drift detection","CIS 4, 800-53 CM-2/6",0],
+["I12","Metrics","Board-level KPIs and KRIs: MTTD, MTTR, patch SLA, coverage","CSF GV.OV",1]]},
+{k:"advanced",n:"Advanced: optimize and anticipate",s:"Zero trust, automation, adversary emulation, and business-aligned resilience.",c:[
+["A01","Zero trust","Identity- and device-aware access to all applications; VPN-less for workforce","NIST 800-207, CISA ZTMM",0],
+["A02","Detection engineering","Detection-as-code with continuous purple-team validation and coverage metrics","CSF DE.AE, ATT&amp;CK",0],
+["A03","Automation","SOAR playbooks for containment and auto-remediation of top incident types","CSF RS.MI, CIS 17",1],
+["A04","Threat intelligence","Intel-driven hunting program with sector ISAC participation","CSF ID.RA-02",0],
+["A05","Offensive testing","Annual red team plus continuous attack-surface management","CIS 18, 800-53 CA-8",0],
+["A06","Cloud security","Workload identity, runtime protection, and ephemeral credentials; no long-lived keys","CIS 5/6, CSF PR.AA",1],
+["A07","Data protection","Data-centric security: tokenization, confidential computing, and lineage tracking","800-53 SC-28, ISO A.8.11",0],
+["A08","Resilience","Business-impact-based recovery objectives with annual full-failover test","CSF RC, ISO 22301",0],
+["A09","Cryptography","Crypto inventory and post-quantum migration plan","NIST PQC, SP 800-208",0],
+["A10","Governance","Quantified cyber risk (FAIR) tied to investment and insurance decisions","CSF GV.RM, FAIR",1],
+["A11","Supply chain","Continuous vendor monitoring and signed, attested build provenance (SLSA)","SLSA L3, CSF GV.SC",0],
+["A12","Culture","Security champions, secure-by-design review, and measurable behavior change","CSF GV.OC, ISO A.6",0]]}
+];
+const KEY="secmat.v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const root=document.getElementById("root");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function build(){
+ root.innerHTML="";
+ TIERS.forEach(t=>{
+  const d=document.createElement("details");d.className="tier";d.id=t.k;d.open=t.k==="beginner";
+  let h=`<summary><h2>${t.n}</h2><span class="tpct" id="p-${t.k}">0%</span><span class="sub">${t.s}</span></summary>`;
+  let dom="";
+  t.c.forEach(c=>{
+   if(c[1]!==dom){dom=c[1];h+=`<h3>${dom}</h3>`}
+   const v=(S[c[0]]||{}).v,j=(S[c[0]]||{}).j||"";
+   h+=`<div class="ctl" data-id="${c[0]}"><div class="t">${c[0]} ${c[2]}${c[4]?'<span class="qw">Quick win</span>':""}</div><div class="m">${c[3]}</div>
+   <fieldset class="st"><legend class="m" style="padding:0">Status</legend>${OPTS.map(o=>`<label data-v="${o[0]}"><input type="radio" name="${c[0]}" value="${o[0]}"${v===o[0]?" checked":""}>${o[1]}</label>`).join("")}</fieldset>
+   <textarea aria-label="Justification for ${c[0]}" placeholder="Justification required for any status: evidence, owner, system, ticket or document link" aria-required="true" data-j="${c[0]}">${esc(j)}</textarea></div>`;
+  });
+  d.innerHTML=h;root.appendChild(d);
+ });
+ update();
+}
+function update(){
+ let all=0,n=0,cnt=[0,0,0,0],unset=0,missing=0;
+ TIERS.forEach(t=>{
+  let a=0;
+  t.c.forEach(c=>{const v=(S[c[0]]||{}).v;if(v===undefined){unset++;return}
+   const w=OPTS[+v][2];a+=w;cnt[+v]++;
+   const ta=document.querySelector(`[data-j="${c[0]}"]`);
+   const miss=!(S[c[0]].j||"").trim();if(miss)missing++;if(ta)ta.classList.toggle("need",miss)});
+  document.getElementById("p-"+t.k).textContent=Math.round(a/t.c.length*100)+"%";
+  all+=a;n+=t.c.length});
+ document.getElementById("score").textContent=Math.round(all/n*100)+"%";
+ const cl=["--s0","--s1","--s2","--s3"];
+ document.getElementById("meter").innerHTML=cnt.map((x,i)=>`<i style="width:${x/n*100}%;background:var(${cl[i]})"></i>`).join("");
+ document.getElementById("counts").textContent=OPTS.map((o,i)=>o[1]+" "+cnt[i]).join(" | ")+" | Unanswered "+unset+" | ";
+ const w=document.createElement("span");w.className=missing?"warn":"";w.textContent="Missing justification "+missing;document.getElementById("counts").appendChild(w);
+}
+root.addEventListener("change",e=>{if(e.target.type==="radio"){(S[e.target.name]=S[e.target.name]||{}).v=e.target.value;save();update()}});
+root.addEventListener("input",e=>{const id=e.target.dataset.j;if(id){(S[id]=S[id]||{}).j=e.target.value;save();update()}});
+
+const dl=(name,txt,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("json").onclick=()=>dl("security-maturity.json",JSON.stringify(S,null,2),"application/json");
+function gate(){
+ for(const t of TIERS)for(const c of t.c){const s=S[c[0]];if(s&&s.v!==undefined&&!(s.j||"").trim()){
+  document.getElementById(t.k).open=true;const ta=document.querySelector(`[data-j="${c[0]}"]`);ta.scrollIntoView({block:"center"});ta.focus();
+  alert("Justification is required for every answered control, including Non-existent. First missing: "+c[0]+".");return false}}
+ return true}
+document.getElementById("csv").onclick=()=>{if(!gate())return;
+ const q=s=>'"'+String(s).replace(/"/g,'""').replace(/^[=+\-@]/,"'$&")+'"';
+ const rows=[["Tier","ID","Domain","Control","Status","Justification"]];
+ TIERS.forEach(t=>t.c.forEach(c=>{const s=S[c[0]]||{};rows.push([t.k,c[0],c[1],c[2].replace(/&amp;/g,"&"),s.v===undefined?"Unanswered":OPTS[+s.v][1],s.j||""])}));
+ dl("security-maturity.csv",rows.map(r=>r.map(q).join(",")).join("\n"),"text/csv")};
+document.getElementById("imp").onclick=()=>document.getElementById("file").click();
+document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{try{const o=JSON.parse(t);if(typeof o!=="object"||Array.isArray(o))throw 0;
+  S={};Object.keys(o).forEach(k=>{const x=o[k];if(/^[BIA]\d\d$/.test(k)&&x)S[k]={v:["0","1","2","3"].includes(x.v)?x.v:undefined,j:typeof x.j==="string"?x.j:""}});
+  save();build()}catch(err){alert("That file is not a valid checklist export.")}})};
+document.getElementById("reset").onclick=()=>{if(confirm("Clear all answers and justifications in this browser?")){S={};save();build()}};
+document.getElementById("expand").onclick=function(){const ds=[...document.querySelectorAll("details.tier")];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);this.textContent=open?"Collapse all":"Expand all"};
+document.getElementById("theme").onclick=()=>{const r=document.documentElement;const dark=getComputedStyle(r).colorScheme==="dark";r.dataset.theme=dark?"light":"dark"};
+
+const CAPEX={"Governance":10,"Asset management":40,"Identity and access":30,"Data protection":45,"Vulnerability management":25,"Endpoint and email":25,"Resilience":55,"Logging":35,"Awareness":5,"Incident response":15,"Risk management":10,"Cloud security":20,"Secure SDLC":25,"Supply chain":10,"Network":55,"Detection":20,"Compliance":10,"Configuration":25,"Metrics":15,"Zero trust":40,"Detection engineering":15,"Automation":30,"Threat intelligence":10,"Offensive testing":10,"Cryptography":45,"Culture":5};
+const rt=p=>p<25?"Initial":p<50?"Developing":p<75?"Defined":p<90?"Managed":"Optimized";
+function stats(){const m={};TIERS.forEach(t=>t.c.forEach(c=>{const d=m[c[1]]=m[c[1]]||{n:c[1],total:0,a:0,cnt:[0,0,0,0],unset:0,qw:0,cx:CAPEX[c[1]]??30};d.total++;
+ const v=(S[c[0]]||{}).v;if(v===undefined)d.unset++;else{d.cnt[+v]++;d.a+=OPTS[+v][2]}
+ if(c[4]&&(v===undefined||+v<3))d.qw++}));
+ return Object.values(m).map(d=>({...d,score:Math.round(d.a/d.total*100)}))}
+// Runs inside the exported report (serialized with toString)
+function reportApp(D){
+ const $=id=>document.getElementById(id),f=n=>"$"+Math.round(n).toLocaleString("en-US");
+ const body=$("cal");
+ D.forEach((d,i)=>{const tr=document.createElement("tr");
+  tr.innerHTML='<td>'+d.n+'</td><td><input type="number" min="0" step="1000" value="0" data-b="'+i+'" aria-label="Annual budget for '+d.n+'"></td><td><input type="number" min="0" max="100" value="'+d.cx+'" data-c="'+i+'" aria-label="Capex percent for '+d.n+'"></td><td data-o="cx"></td><td data-o="ox"></td><td data-o="tco"></td><td data-o="rec"></td><td data-o="var"></td>';
+  body.appendChild(tr)});
+ function calc(){
+  const yrs=Math.max(1,+$("yrs").value||3),rows=[...body.rows];
+  const bud=rows.map(r=>Math.max(0,+r.querySelector("[data-b]").value||0));
+  const total=bud.reduce((a,b)=>a+b,0);
+  const wt=D.map(d=>(100-d.score)*(1+0.1*d.qw)),ws=wt.reduce((a,b)=>a+b,0)||1;
+  let T={cx:0,ox:0,tco:0,rec:0};
+  rows.forEach((r,i)=>{const pc=Math.min(100,Math.max(0,+r.querySelector("[data-c]").value||0));
+   const cx=bud[i]*pc/100,ox=bud[i]-cx,tco=cx+ox*yrs,rec=total*wt[i]/ws,v=bud[i]-rec;
+   r.querySelector('[data-o="cx"]').textContent=f(cx);r.querySelector('[data-o="ox"]').textContent=f(ox);
+   r.querySelector('[data-o="tco"]').textContent=f(tco);r.querySelector('[data-o="rec"]').textContent=f(rec);
+   const c=r.querySelector('[data-o="var"]');c.textContent=(v>=0?"+":"-")+f(Math.abs(v))+(total?(v>=0?" over":" under"):"");
+   T.cx+=cx;T.ox+=ox;T.tco+=tco;T.rec+=rec});
+  $("tb").textContent=f(total);$("tcx").textContent=f(T.cx);$("tox").textContent=f(T.ox);$("ttco").textContent=f(T.tco);$("trec").textContent=f(T.rec);
+  $("run").textContent=f(T.ox)}
+ document.addEventListener("input",calc);calc()}
+
+function buildReport(){
+ const rows=stats();let tot=0,n=0;
+ const tiers=TIERS.map(t=>{let a=0;t.c.forEach(c=>{const v=(S[c[0]]||{}).v;if(v!==undefined)a+=OPTS[+v][2]});tot+=a;n+=t.c.length;return{t,p:Math.round(a/t.c.length*100)}});
+ const all=Math.round(tot/n*100);
+ const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const date=new Date().toISOString().slice(0,10);
+ const dRows=rows.map(d=>`<tr><td>${d.n}</td><td>${d.total}</td><td><b>${d.score}%</b><div class="bar"><i style="width:${d.score}%"></i></div></td><td>${rt(d.score)}</td><td>${d.cnt[0]}</td><td>${d.cnt[1]}</td><td>${d.cnt[2]}</td><td>${d.cnt[3]}</td><td>${d.unset}</td><td>${d.qw}</td></tr>`).join("");
+ const detail=TIERS.map(t=>`<h2>${t.n}</h2><div class="wrap"><table><thead><tr><th>ID</th><th>Domain</th><th>Control</th><th>Mapping</th><th>Status</th><th>Justification</th></tr></thead><tbody>${t.c.map(c=>{const s=S[c[0]]||{};const u=s.v===undefined;return `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}${c[4]?" <b>(Quick win)</b>":""}</td><td>${c[3]}</td><td class="s${u?"u":s.v}">${u?"Unanswered":OPTS[+s.v][1]}</td><td>${e(s.j||"")}</td></tr>`}).join("")}</tbody></table></div>`).join("");
+ const css=`:root{--bg:#f6f7f9;--sf:#fff;--ink:#14202b;--mute:#5b6a77;--line:#d5dbe1;--ac:#0b5c6b;--s0:#b3261e;--s1:#b26a00;--s2:#2457a6;--s3:#1b7a43;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f161c;--sf:#172029;--ink:#e6edf3;--mute:#9aa9b6;--line:#2a3743;--ac:#4fb3c4;--s0:#ff8a80;--s1:#ffb74d;--s2:#82b1ff;--s3:#69d391;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}main{max-width:72rem;margin:0 auto;padding:1.5rem 1.25rem}
+h1{font:700 1.8rem Georgia,serif;margin:0}h2{font:700 1.25rem Georgia,serif;margin:2rem 0 .6rem}p,.note{color:var(--mute)}
+.wrap{overflow-x:auto;background:var(--sf);border:1px solid var(--line);border-radius:.5rem}table{border-collapse:collapse;width:100%}
+th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.85rem;color:var(--mute)}
+tfoot td{font-weight:700}input{width:7rem;padding:.25rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;font:inherit}
+input[data-c]{width:4rem}.bar{height:.4rem;background:var(--line);border-radius:1rem;overflow:hidden;min-width:5rem}.bar i{display:block;height:100%;background:var(--ac)}
+.s0{color:var(--s0);font-weight:700}.s1{color:var(--s1);font-weight:700}.s2{color:var(--s2);font-weight:700}.s3{color:var(--s3);font-weight:700}.su{color:var(--mute);font-style:italic}
+.kpi{display:flex;gap:2rem;flex-wrap:wrap;margin:1rem 0}.kpi b{display:block;font:700 1.8rem Georgia,serif}
+@media print{input{border:0;width:auto}}`;
+ const data=JSON.stringify(rows).replace(/</g,"\\u003c");
+ const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Program Maturity Results ${date}</title><style>${css}</style></head><body><main>
+<h1>Security program maturity results</h1><p>Generated ${date}. Scoring: Implemented 100%, Existent 60%, In-progress 30%, Non-existent and Unanswered 0%.</p>
+<div class="kpi"><div><b>${all}%</b>Overall (${rt(all)})</div>${tiers.map(x=>`<div><b>${x.p}%</b>${x.t.n.split(":")[0]}</div>`).join("")}</div>
+<h2>Domain quantification</h2><div class="wrap"><table><thead><tr><th>Domain</th><th>Controls</th><th>Score</th><th>Rating</th><th>Non-existent</th><th>In-progress</th><th>Existent</th><th>Implemented</th><th>Unanswered</th><th>Open quick wins</th></tr></thead><tbody>${dRows}</tbody></table></div>
+<h2>CapEx and OpEx calculator</h2>
+<p class="note">Enter the annual technology budget for each domain and the share that is CapEx (one-time spend such as hardware, licenses bought outright, and implementation). The remainder is recurring OpEx (subscriptions, managed services, staffing). CapEx defaults are planning assumptions; replace them with your finance team's figures. Recommended allocation distributes your total budget by maturity gap, weighted 10% extra per open quick win, so the variance column shows where you may be over- or under-investing.</p>
+<p>Planning horizon (years): <input id="yrs" type="number" min="1" max="10" value="3" style="width:4rem"></p>
+<div class="wrap"><table><thead><tr><th>Domain</th><th>Annual budget</th><th>CapEx %</th><th>CapEx</th><th>OpEx per year</th><th>Total cost over horizon</th><th>Gap-based allocation</th><th>Budget vs allocation</th></tr></thead><tbody id="cal"></tbody>
+<tfoot><tr><td>Total</td><td id="tb"></td><td></td><td id="tcx"></td><td id="tox"></td><td id="ttco"></td><td id="trec"></td><td></td></tr></tfoot></table></div>
+<p class="note">Recurring run-rate after the one-time CapEx: <b id="run"></b> per year.</p>
+${detail}
+</main><script>(${reportApp.toString()})(${data})<\/script></body></html>`;
+ dl("security-maturity-report-"+date+".html",html,"text/html")}
+document.getElementById("rep").onclick=()=>{if(gate())buildReport()};
+build();
+</script>
+</body>
+</html>
